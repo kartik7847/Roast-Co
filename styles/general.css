@@ -24,10 +24,14 @@
   font-family: "Courier New", Courier, monospace;
 }
 main{
+  flex: 1;
   padding-top: 88px;
 }
 body{
   background: linear-gradient(135deg,white,var(--color-caramel));
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 html{
   scroll-behavior: smooth;

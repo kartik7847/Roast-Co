@@ -47,3 +47,38 @@ function added(productId){
     div.classList.remove('js-added');
   },1000);
 }
+let input = document.querySelector('.search-bar');
+let search = document.querySelector('.search-button');
+search.addEventListener('click',() => {
+  let filtered = coffees.filter(drinks => (
+  drinks.name.toLowerCase().includes(input.value.toLowerCase())
+));
+html = '';
+  filtered.length === 0
+  ? html = `<div class="no-products">
+      <span class="no-products-icon" aria-hidden="true">☕</span>
+      <h1>No coffees found</h1>
+      <p>Try a different search term or check your spelling.</p>
+    </div>`
+  :filtered.map(drinks => (
+    html += `<div class="product-preview">
+        <img class="product-img" src="${drinks.img}">
+        <div class="product-detail">
+          <p class="product-name">${drinks.name}</p>
+          <div class="rating">
+            <img class="rating-img" src="images/ratings/rating-${drinks.rating}.png">
+            <p class="rating-num">${drinks.count}</p>
+          </div>
+          <p class="product-price">₹${drinks.price}</p>
+          <select class="dropdown" data-product-id="${drinks.id}">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          </select>
+          <p class="added" data-product-id="${drinks.id}">${`<img class="checkmark" src="images/checkmark.png">`}Added</p>
+          <button class="add" data-product-id="${drinks.id}">Add</button>
+        </div>
+      </div>`
+  ));
+  document.querySelector('.product-grid').innerHTML = html;
+});
